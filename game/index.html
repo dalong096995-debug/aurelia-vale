@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aurelia Vale — Lanterns of the Ember Coast</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="game" aria-label="Aurelia Vale open world game"></canvas>
+
+<!-- Heads-up display -->
+<div id="hud" class="hidden">
+  <section id="quest-card" aria-live="polite">
+    <div class="quest-kicker">✦ MAIN QUEST</div>
+    <h2 id="quest-title">Lanterns of the Ember Coast</h2>
+    <p id="quest-text">Talk to Mira in Bramblewick Town.</p>
+    <div id="quest-progress"></div>
+  </section>
+
+  <section id="map-card">
+    <canvas id="minimap" width="220" height="162"></canvas>
+    <div id="clock">☀ Morning · Day 1</div>
+  </section>
+
+  <section id="status-card">
+    <div class="bar-row"><span>♥</span><div class="bar"><div id="hp-fill"></div></div><b id="hp-text">100</b></div>
+    <div class="bar-row"><span>⚡</span><div class="bar stamina"><div id="st-fill"></div></div><b id="st-text">100</b></div>
+    <div id="purse">◆ <b id="shard-count">0/5</b> ember shards &nbsp;·&nbsp; <b id="coin-count">0</b> suncoins</div>
+  </section>
+
+  <nav id="toolbar">
+    <button id="btn-map" title="World map (M)">Map</button>
+    <button id="btn-pause" title="Pause (P)">Pause</button>
+    <button id="btn-sound" title="Sound on/off (N)">Sound</button>
+  </nav>
+  <div id="hint">WASD move · Shift sprint · E interact / drive · Space lantern swing · M map · Click: walk there</div>
+  <div id="toast" class="hidden"></div>
+  <div id="prompt" class="hidden"></div>
+</div>
+
+<!-- Dialogue -->
+<div id="dialogue" class="hidden" role="dialog" aria-live="polite">
+  <div id="dialogue-name">Mira</div>
+  <p id="dialogue-text"></p>
+  <button id="dialogue-next">Continue ▸ <span class="key">E</span></button>
+</div>
+
+<!-- World map -->
+<div id="worldmap" class="overlay hidden">
+  <div class="panel map-panel">
+    <h2>✦ Aurelia Vale</h2>
+    <canvas id="bigmap" width="920" height="678"></canvas>
+    <p class="small">Gold dashed line = suggested road route to your objective. Press <span class="key">M</span> or click Close to return.</p>
+    <button id="btn-close-map" class="primary">Close map</button>
+  </div>
+</div>
+
+<!-- Start screen -->
+<div id="start-screen" class="overlay">
+  <div class="panel start-panel">
+    <div class="eyebrow">AN ORIGINAL OPEN-WORLD ADVENTURE</div>
+    <h1>AURELIA VALE</h1>
+    <div class="subtitle">— Lanterns of the Ember Coast —</div>
+    <p class="story">The three great beacons have gone dark, and the Ember Coast is losing its way home.
+      Cross meadows, pine forests, mountains and harbour roads — on foot or by sail-cart —
+      gather the lost ember shards, and relight the Vale before the Festival of First Light.</p>
+    <div class="controls-grid">
+      <span><b>WASD / ←↑↓→</b> walk &amp; drive</span><span><b>Mouse click</b> walk there / talk</span>
+      <span><b>E</b> talk · enter cart · light beacon</span><span><b>Shift</b> sprint / boost</span>
+      <span><b>Space</b> lantern swing</span><span><b>M</b> world map &amp; route</span>
+      <span><b>P</b> pause</span><span><b>N</b> sound on/off</span>
+    </div>
+    <div class="button-row">
+      <button id="btn-new" class="primary big">▶ &nbsp;Begin the journey</button>
+      <button id="btn-continue" class="big hidden">Continue saved game</button>
+    </div>
+    <p class="small">Runs fully offline in your desktop browser. Progress saves automatically on this device.</p>
+  </div>
+</div>
+
+<!-- Pause -->
+<div id="pause-screen" class="overlay hidden">
+  <div class="panel">
+    <h2>Paused</h2>
+    <p>Your journey through Aurelia Vale is saved.</p>
+    <div class="button-row">
+      <button id="btn-resume" class="primary big">Resume</button>
+      <button id="btn-restart" class="big">Restart quest</button>
+    </div>
+  </div>
+</div>
+
+<!-- Completion -->
+<div id="complete-screen" class="overlay hidden">
+  <div class="panel">
+    <div class="eyebrow">✦ THE BEACONS BURN BRIGHT AGAIN ✦</div>
+    <h2>Festival of First Light</h2>
+    <p id="complete-stats"></p>
+    <div class="button-row">
+      <button id="btn-roam" class="primary big">Keep exploring the Vale</button>
+      <button id="btn-again" class="big">Play again</button>
+    </div>
+  </div>
+</div>
+
+<script src="game.js"></script>
+</body>
+</html>
